@@ -36,11 +36,11 @@ class PebbleContextError(ValueError):
 
 
 def pebble_to_sentences(source: str, root: Optional[str] = None) -> List[str]:
-    """The evidence sentences in a Pebble program, in source order.
+    """The evidence sentences in a Pebble program: comments first, then declarations.
 
     ``root`` optionally points at a Pebble checkout for callers outside the
-    AIKit workspace; without it the sibling project is discovered, then a
-    normal ``import pebble`` is tried first.
+    AIKit workspace; without it a normal ``import pebble`` is tried first,
+    then the sibling project is discovered.
     """
     api = _load_pebble(root)
     error_type = api.error

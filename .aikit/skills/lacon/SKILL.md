@@ -1,6 +1,6 @@
 ---
 name: lacon
-version: 0.1.0
+version: 0.2.0
 description: >-
   Recursive Language Model engine for ultra-compact reasoning. An AI that thinks in as few
   letters as possible: eight glyphs, vowelless payloads, hard letter budget, and recursive
@@ -45,7 +45,7 @@ python -m lacon ask "what is the answer?" --context notes.txt --budget 16 --json
 ## ⚡ Quick Reference
 
 - **Runtime**: Python 3.10+, stdlib only, zero dependencies
-- **Test gate**: `python -m unittest discover` (70 tests, ~14ms)
+- **Test gate**: `python -m unittest discover` (115 tests)
 - **Exit codes**: 0 answered, 1 unanswered/unknown, 2 usage/file error
 - **Error format**: What / Why / Fix on stderr, never a traceback
 - **Stdin parity**: `--context -` reads context from stdin
@@ -97,15 +97,22 @@ Output (trace): `[lacon] 12 of 16 letters, depth 2, 7 node(s)`
 lacon/
 ├── .aikit/
 │   ├── codebase_map.md       <- generated AST map
-│   ├── decisions.md          <- ADR-001 (alphabet), ADR-002 (budget/RLM)
+│   ├── decisions.md          <- the ADR register (alphabet, budget, licensing)
 │   ├── guidelines.md         <- G-001: alphabet frozen
+│   ├── media.json            <- reviewed brand metadata
 │   ├── project.json
 │   └── task_ledger.json
 ├── .aikit/skills/lacon/
 │   └── SKILL.md              <- this file
 ├── .gitignore
+├── assets/
+│   ├── logo.jpg              <- reviewed brand logo
+│   └── social-preview.png    <- reviewed social preview
 ├── LICENSE (AL-1.1)
+├── LICENSES/                 <- REUSE license texts
+├── REUSE.toml                <- SPDX metadata
 ├── README.md
+├── COMMERCIAL.md             <- ACL-1.0 tiers and contact
 ├── examples/notes.txt
 ├── lacon/
 │   ├── __init__.py           <- export Lacon, Answer
@@ -113,11 +120,15 @@ lacon/
 │   ├── alphabet.py           <- skeleton, lexicon, expand
 │   ├── budget.py             <- Budget class
 │   ├── cli.py                <- ask/demo, flags, exit codes
-│   ├── rlm.py                <- Lacon engine (split/merge)
+│   ├── code_understanding.py <- Python AST readers
+│   ├── pebble_context.py     <- optional Pebble reader (ADR-003)
+│   ├── rlm.py                <- Lacon engine (split/merge, hard cap)
 │   ├── thinker.py            <- rank, think, shrink
 │   └── thought.py            <- Thought, render, parse
+├── benchmarks/
+│   └── performance.py        <- wall-clock benchmarks (run explicitly)
 ├── pyproject.toml            <- console script 'lacon'
-└── tests/                    <- 70 tests
+└── tests/                    <- unit and behaviour tests
 ```
 
 ## 🤝 Adoption Checklist

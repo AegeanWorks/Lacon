@@ -94,13 +94,21 @@ def _func_signature(node: ast.FunctionDef, async_: bool = False) -> str:
     parts.append(node.name + "(")
     
     args = []
-    for arg in node.args.args:
+    for arg in [*node.args.posonlyargs, *node.args.args]:
         arg_str = arg.arg
         if arg.annotation:
             arg_str += f": {ast.unparse(arg.annotation)}"
         args.append(arg_str)
     if node.args.vararg:
         args.append("*" + node.args.vararg.arg)
+    if node.args.kwonlyargs:
+        if not node.args.vararg:
+            args.append("*")
+        for arg in node.args.kwonlyargs:
+            arg_str = arg.arg
+            if arg.annotation:
+                arg_str += f": {ast.unparse(arg.annotation)}"
+            args.append(arg_str)
     if node.args.kwarg:
         args.append("**" + node.args.kwarg.arg)
     parts.append(", ".join(args) + ")")

@@ -415,10 +415,10 @@ class Lacon:
             prefix_mid = "|  "
         else:
             # Unicode box-drawing characters
-            branch_last = "`-- "
-            branch_mid = "|-- "
+            branch_last = "└── "
+            branch_mid = "├── "
             indent_last = "    "
-            indent_mid = "|   "
+            indent_mid = "│   "
 
         lines = []
 

@@ -92,7 +92,7 @@ class UsageTests(unittest.TestCase):
 
     def test_version_prints_the_version_and_exits_zero(self) -> None:
         code, out, _ = run_cli(["--version"])
-        self.assertEqual((code, out), (0, "lacon 0.1.0\n"))
+        self.assertEqual((code, out), (0, "lacon 0.2.0\n"))
 
     def test_no_command_is_a_usage_error(self) -> None:
         code, out, err = run_cli([])

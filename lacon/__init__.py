@@ -8,4 +8,4 @@ from .pebble_context import PebbleContextError
 from .rlm import Answer, Lacon
 
 __all__ = ["Answer", "Lacon", "PebbleContextError"]
-__version__ = "0.1.0"
+__version__ = "0.2.0"

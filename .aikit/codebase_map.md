@@ -10,7 +10,7 @@
 - **Total Classes**: `38`
 - **Total Top-Level Functions**: `36`
 - **Total Class Methods**: `151`
-- **Total Source Lines**: `2334`
+- **Total Source Lines**: `2342`
 
 ---
 
@@ -107,7 +107,7 @@
 ### [`lacon/code_understanding.py`](lacon/code_understanding.py)
 > *Code understanding: extract meaningful elements from source code using AST.*
 
-**Size**: `153` lines (`5177` bytes)
+**Size**: `161` lines (`5492` bytes)
 
 **Classes:**
 - `class CodeElement` - *A meaningful element extracted from code.*
@@ -123,7 +123,7 @@
 ### [`lacon/pebble_context.py`](lacon/pebble_context.py)
 > *Read Pebble source as evidence for Lacon, using Pebble's own lexer and parser.*
 
-**Size**: `140` lines (`5616` bytes)
+**Size**: `140` lines (`5634` bytes)
 
 **Classes:**
 - `class _PebbleApi` - *The handful of Pebble entry points this adapter needs, loaded lazily.*
@@ -131,7 +131,7 @@
   - Method `.__init__(message, why, fix)`
 
 **Functions:**
-- `def pebble_to_sentences(source, root)` - *The evidence sentences in a Pebble program, in source order.*
+- `def pebble_to_sentences(source, root)` - *The evidence sentences in a Pebble program: comments first, then declarations.*
 - `def _load_pebble(root)` - *Import Pebble normally, then from an explicit or sibling checkout.*
 - `def _import_pebble()` - *The real import, kept separate so a missing package is recoverable.*
 - `def _candidate_root(root)` - *An explicit checkout, or the sibling projects/pebble directory.*
@@ -143,7 +143,7 @@
 ### [`lacon/rlm.py`](lacon/rlm.py)
 > *Lacon's recursive language model: one question answered by splitting context and recurring.*
 
-**Size**: `522` lines (`20002` bytes)
+**Size**: `522` lines (`20016` bytes)
 
 **Classes:**
 - `class TreeNode` - *A node in the recursion tree for trajectory tracking.*
