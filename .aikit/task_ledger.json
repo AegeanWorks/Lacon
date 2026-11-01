@@ -10,106 +10,6 @@
   },
   "checkpoints": [
     {
-      "task_id": "task-lacon-inflight-completion",
-      "phase": "phase 1",
-      "phase_num": 1,
-      "description": "[1/2] Plan: finish in-flight lacon work - align CLI/RLM test expectations with smart shrinking, wire the unused CSV/JSON parsers into Lacon.ask, replace the root-level scratch scripts with real tests, and refresh README test documentation",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1792588897.953132,
-      "timestamp_str": "2026-10-21 16:21:37",
-      "impact_assessment": {
-        "why": "The working tree fixes two stale assertions but leaves three scratch files at the repository root. unittest discovery imports test_features.py and runs its prints, the CSV/JSON parsers are dead code because ask() still calls sentences(), and JSON parsing drops numeric values. The in-flight work is not honest until the feature is wired and covered.",
-        "benefits": "Makes the recently added format parsers reachable through the public API, preserves numeric JSON values, converts manual probes into regression tests, removes root-level test pollution, and keeps README claims accurate.",
-        "risks": "Contract: new keyword-only Lacon.ask(context_format=...) defaulting to auto; JSON/CSV contexts now parse structurally instead of as plain sentences. Dependency: stdlib only. Concurrency: none. State: no persisted state changes. A deliberately small context_format value can fall back to text by design.",
-        "mitigation": "Add tests/test_formats.py for parsers, auto-detection, format answers and the tree-wide budget, plus tests/test_code_understanding.py for AST extraction; run python -m unittest discover and python aikit.py check lacon before committing."
-      }
-    },
-    {
-      "task_id": "task-lacon-inflight-completion",
-      "phase": "phase 3",
-      "phase_num": 3,
-      "description": "[2/2] Milestone 1 completed: wired Lacon.ask to the CSV/JSON/text readers via context_format, kept JSON keys and numeric values, replaced the root scratch scripts with 16 format/code-understanding tests, aligned the shrinking expectations, and refreshed README examples and test coverage notes.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1792588955.2473652,
-      "timestamp_str": "2026-10-21 16:22:35"
-    },
-    {
-      "task_id": "task-lacon-inflight-completion",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "description": "[2/2] Phase 4 verification: python aikit.py check lacon passed 4/4 (test, hygiene, guidelines, secrets); checklists: passed; unittest discovery runs 106 tests green and no longer imports root-level scratch scripts.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1792588955.398002,
-      "timestamp_str": "2026-10-21 16:22:35"
-    },
-    {
-      "task_id": "task-lacon-inflight-completion",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-lacon-inflight-completion' completed successfully.",
-      "status": "completed",
-      "timestamp": 1792588967.7528765,
-      "timestamp_str": "2026-10-21 16:22:47"
-    },
-    {
-      "task_id": "task-lacon-pebble-adapter",
-      "phase": "phase 2",
-      "phase_num": 2,
-      "description": "[1/3] Plan: add an optional Pebble context format to Lacon. Read .peb source through Pebble's own lexer/parser/AST, turn functions, declarations, loops and comments into evidence sentences, expose context_format=pebble and --context-format, infer it from a .peb file extension, keep the core stdlib-only, add ADR-003, tests and README updates, then run Phase 4 gates.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1792613179.5037975,
-      "timestamp_str": "2026-10-21 23:06:19",
-      "impact_assessment": {
-        "why": "The two AIKit projects are complementary at the boundary: Pebble has the precise AST and Lacon has budgeted evidence selection. Lacon's current code understanding is Python-only and shallow, while Pebble's parser can supply exact declarations and positions; a narrow adapter adds real structural Q&A without merging the two engines.",
-        "benefits": "Lacon gains a second, precise code context; Pebble gains a real consumer; both remain independently testable. Users can ask questions about .peb files offline with an auditable thought script, and Lacon's core stays dependency-free.",
-        "risks": "contract: a new context_format value, CLI flag, and extension inference change the public surface; dependency: an optional runtime import of the sibling Pebble project, with a clear failure when unavailable; concurrency: none, the adapter is pure and the existing engine is single-threaded; state: no persistence changes, but the module cache and lazy import must not leak a half-initialized package.",
-        "mitigation": "Record the contract in ADR-003 before code; make the import lazy and optional; validate formats and surface parse failures as What/Why/Fix with CLI exit 2; add unit tests for conversion, inference, malformed source and the missing-dependency message; run python -m unittest discover and python aikit.py check lacon --no-push."
-      }
-    },
-    {
-      "task_id": "task-lacon-pebble-adapter",
-      "phase": "phase 3",
-      "phase_num": 3,
-      "description": "[1/3] complete: added lacon/pebble_context.py with a lazy Pebble import, sibling-checkout discovery, comment/declaration/loop extraction and What/Why/Fix errors; wired context_format=pebble through parse_context and Lacon.ask plus --context-format with .peb inference; expansion now includes the evidence lexicon.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1792613420.2563305,
-      "timestamp_str": "2026-10-21 23:10:20"
-    },
-    {
-      "task_id": "task-lacon-pebble-adapter",
-      "phase": "phase 3",
-      "phase_num": 3,
-      "description": "[2/3] complete: 11 adapter tests in tests/test_pebble_context.py cover conversion, parse_context, API answers, CLI inference, forced standard input, malformed source and missing checkout; ADR-003 records the optional boundary; README tree, usage, flags and boundaries updated; codebase map regenerated.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1792613420.4166336,
-      "timestamp_str": "2026-10-21 23:10:20"
-    },
-    {
-      "task_id": "task-lacon-pebble-adapter",
-      "phase": "phase 3",
-      "phase_num": 3,
-      "description": "[3/3] complete: Phase 4 gates 4/4 (test 117 passing, hygiene, guidelines/map, secrets); checklists: passed. Uncommitted changes remain: 6 modified and 2 untracked files; delivery is intentionally not pushed.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1792613428.5498412,
-      "timestamp_str": "2026-10-21 23:10:28"
-    },
-    {
-      "task_id": "task-lacon-pebble-adapter",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-lacon-pebble-adapter' completed successfully.",
-      "status": "completed",
-      "timestamp": 1792613431.097177,
-      "timestamp_str": "2026-10-21 23:10:31"
-    },
-    {
       "task_id": "task-lacon-pebble-adapter",
       "phase": "phase 4",
       "phase_num": 4,
@@ -182,6 +82,161 @@
       "status": "completed",
       "timestamp": 1792613994.6835196,
       "timestamp_str": "2026-10-21 23:19:54"
+    },
+    {
+      "task_id": "reforge:run-1",
+      "phase": "reforge stage 1",
+      "phase_num": 3,
+      "description": "Reforge stage 1: window 3, 3 commit(s), 2 file(s) reviewed (unreviewed), 0 finding(s), 0 repaired",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1793291147.1169431,
+      "timestamp_str": "2026-10-29 19:25:47",
+      "agent": "opencode"
+    },
+    {
+      "task_id": "reforge:run-1",
+      "phase": "reforge stage 2",
+      "phase_num": 3,
+      "description": "Reforge stage 2: window 6, 3 commit(s), 2 file(s) reviewed (unreviewed), 0 finding(s), 0 repaired, 1 binary not analysed",
+      "files_affected": [
+        "assets/social-preview.png"
+      ],
+      "status": "in_progress",
+      "timestamp": 1793291278.6143694,
+      "timestamp_str": "2026-10-29 19:27:58",
+      "agent": "opencode"
+    },
+    {
+      "task_id": "reforge:run-1",
+      "phase": "reforge stage 3",
+      "phase_num": 3,
+      "description": "Reforge stage 3: window 9, 3 commit(s), 2 file(s) reviewed (unreviewed), 0 finding(s), 0 repaired, 5 binary not analysed",
+      "files_affected": [
+        "assets/artwork.jpg",
+        "assets/logo.jpg",
+        "assets/logo.png",
+        "assets/social-preview.jpg",
+        "assets/social-preview.png"
+      ],
+      "status": "in_progress",
+      "timestamp": 1793291310.2307253,
+      "timestamp_str": "2026-10-29 19:28:30",
+      "agent": "opencode"
+    },
+    {
+      "task_id": "reforge:run-1",
+      "phase": "reforge stage 4",
+      "phase_num": 3,
+      "description": "Reforge stage 4: window 12, 3 commit(s), 3 file(s) reviewed (unreviewed), 0 finding(s), 0 repaired, 1 binary not analysed",
+      "files_affected": [
+        "assets/social-preview.png"
+      ],
+      "status": "in_progress",
+      "timestamp": 1793291342.5186586,
+      "timestamp_str": "2026-10-29 19:29:02",
+      "agent": "opencode"
+    },
+    {
+      "task_id": "reforge:run-1",
+      "phase": "reforge stage 5",
+      "phase_num": 3,
+      "description": "Reforge stage 5: window 15, 3 commit(s), 12 file(s) reviewed (unreviewed), 0 finding(s), 0 repaired, 1 binary not analysed",
+      "files_affected": [
+        "assets/social-preview.png"
+      ],
+      "status": "in_progress",
+      "timestamp": 1793291373.9593437,
+      "timestamp_str": "2026-10-29 19:29:33",
+      "agent": "opencode"
+    },
+    {
+      "task_id": "reforge:run-1",
+      "phase": "reforge stage 6",
+      "phase_num": 3,
+      "description": "Reforge stage 6: window 18, 3 commit(s), 4 file(s) reviewed (unreviewed), 0 finding(s), 0 repaired",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1793291593.2738369,
+      "timestamp_str": "2026-10-29 19:33:13",
+      "agent": "opencode"
+    },
+    {
+      "task_id": "reforge:run-1",
+      "phase": "reforge stage 7",
+      "phase_num": 3,
+      "description": "Reforge stage 7: window 21, 3 commit(s), 13 file(s) reviewed (unreviewed), 0 finding(s), 0 repaired",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1793291623.8442645,
+      "timestamp_str": "2026-10-29 19:33:43",
+      "agent": "opencode"
+    },
+    {
+      "task_id": "reforge:run-1",
+      "phase": "reforge stage 8",
+      "phase_num": 3,
+      "description": "Reforge stage 8: window 24, 3 commit(s), 4 file(s) reviewed (unreviewed), 0 finding(s), 0 repaired",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1793291768.0617156,
+      "timestamp_str": "2026-10-29 19:36:08",
+      "agent": "opencode"
+    },
+    {
+      "task_id": "reforge:run-1",
+      "phase": "reforge stage 9",
+      "phase_num": 3,
+      "description": "Reforge stage 9: window 27, 3 commit(s), 6 file(s) reviewed (unreviewed), 0 finding(s), 0 repaired",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1793291854.7043734,
+      "timestamp_str": "2026-10-29 19:37:34",
+      "agent": "opencode"
+    },
+    {
+      "task_id": "reforge:run-1",
+      "phase": "reforge stage 10",
+      "phase_num": 3,
+      "description": "Reforge stage 10: window 30, 3 commit(s), 8 file(s) reviewed (unreviewed), 0 finding(s), 0 repaired",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1793291929.0534487,
+      "timestamp_str": "2026-10-29 19:38:49",
+      "agent": "opencode"
+    },
+    {
+      "task_id": "reforge:run-1",
+      "phase": "reforge stage 11",
+      "phase_num": 3,
+      "description": "Reforge stage 11: window 33, 3 commit(s), 20 file(s) reviewed (unreviewed), 0 finding(s), 0 repaired",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1793291962.8684103,
+      "timestamp_str": "2026-10-29 19:39:22",
+      "agent": "opencode"
+    },
+    {
+      "task_id": "reforge:run-1",
+      "phase": "reforge stage 12",
+      "phase_num": 3,
+      "description": "Reforge stage 12: window 34, 1 commit(s), 5 file(s) reviewed (unreviewed), 0 finding(s), 0 repaired",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1793292070.744141,
+      "timestamp_str": "2026-10-29 19:41:10",
+      "agent": "opencode"
+    },
+    {
+      "task_id": "reforge:run-1",
+      "phase": "reforge stage 12",
+      "phase_num": 3,
+      "description": "Reforge stage 12: run stopped at stage 12; resume it with `reforge resume`",
+      "files_affected": [],
+      "status": "suspended",
+      "timestamp": 1793292100.022775,
+      "timestamp_str": "2026-10-29 19:41:40",
+      "agent": "opencode"
     }
   ]
 }
