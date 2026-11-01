@@ -42,12 +42,16 @@ lacon/
 │   ├── codebase_map.md       <- generated symbol map, checked on every gate run
 │   ├── decisions.md          <- ADRs: the eight glyphs, the budget ladder, the bounds
 │   ├── guidelines.md         <- project rules: the alphabet is frozen
+│   ├── media.json            <- reviewed brand metadata
 │   ├── project.json
 │   ├── task_ledger.json      <- the task ledger: plan and milestone checkpoints
 │   └── skills/
 │       └── lacon/
 │           └── SKILL.md      <- AIKit adoption skill
 ├── .gitignore
+├── assets/
+│   ├── logo.jpg              <- reviewed brand logo
+│   └── social-preview.png    <- reviewed social preview
 ├── LICENSE
 ├── LICENSES/                 <- REUSE license texts
 ├── REUSE.toml                <- Machine-readable SPDX metadata
@@ -248,4 +252,4 @@ context readers, the hard tree-wide budget, and the command line's exit codes.
 
 ## 📜 License
 
-Free for personal use under the Aegean License 1.1 (AL-1.1); see [LICENSE](LICENSE). Any commercial use needs the Aegean Commercial License 1.0 (ACL-1.0); see [COMMERCIAL.md](COMMERCIAL.md).
+Free for personal use under the Aegean License 1.1 (AL-1.1); see [LICENSE](LICENSE). Any commercial or organizational use needs the Aegean Commercial License 1.0 (ACL-1.0); see [COMMERCIAL.md](COMMERCIAL.md).

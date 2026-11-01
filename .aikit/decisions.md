@@ -124,12 +124,40 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   This ADR names the weakened/relocated test `tests/test_performance.py::test_lexicon_speed` and
   records the user's approval for the move.
 
-## Licensing migration (v0.1.0-agpl)
+### ADR-006: New versions use the Aegean License 1.1 (AL-1.1)
+- **Date**: 2026-10-26
+- **Status**: Accepted
+- **Context**: The project needed a current license for new releases that keeps personal use free
+  while requiring a paid license for commercial and organizational use. The previous dual-license
+  text named a different commercial agreement and did not separate personal from organizational use.
+- **Decision**: New versions use the Aegean License 1.1 (AL-1.1). The rights holder is AegeanWorks,
+  and every commercial or organizational use needs the Aegean Commercial License 1.0 (ACL-1.0).
+  `LICENSE`, `LICENSES/LicenseRef-AL-1.1.txt`, `COMMERCIAL.md`, `REUSE.toml`, `pyproject.toml` and
+  the project skill all carry the same `LicenseRef-AL-1.1` identifier.
+- **Consequences**: Personal use stays free and private modifications need no disclosure, while
+  commercial and organizational use needs a paid certificate. Counsel review of the 1.1 texts
+  remains pending.
 
-- New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v0.1.0-agpl` remain under GNU AGPL-3.0.
-- Rights holder: AegeanWorks; commercial use under ACL-1.0.
-- Counsel review of the 1.1 texts remains pending.
+### ADR-007: Remove the earlier-license notes from user-facing docs
+- **Date**: 2026-10-26
+- **Status**: Accepted
+- **Context**: The licensing migration left license-history notes in `README.md` and
+  `COMMERCIAL.md` describing an earlier license. The project is now offered only under AL-1.1, and
+  those notes made the current terms read as one option in a still-active dual license.
+- **Decision**: Remove the license-history notes from `README.md` and `COMMERCIAL.md`, and describe
+  only AL-1.1 with ACL-1.0 for commercial or organizational use.
+- **Consequences**: The user-facing documents describe one current license, and no earlier-license
+  note remains in the project documentation.
 
-## License notice cleanup (2026-10-26)
-
-- The license-history notes were removed from README.md and COMMERCIAL.md: the project is offered only under the Aegean License 1.1 (AL-1.1), with commercial use under ACL-1.0.
+### ADR-008: Remove the named earlier-license example from AL-1.1
+- **Date**: 2026-10-29
+- **Status**: Accepted
+- **Context**: Lacon is offered only under AL-1.1, but the license text still named an earlier license
+  family in Section 10.3 and singled out the same family in Section 15. Both read as references to a
+  license the project no longer uses.
+- **Decision**: Section 10.3 now preserves earlier grants in general terms without naming the earlier
+  license, and Section 15 states the compatibility limit for copyleft licenses generally. The
+  canonical AL-1.1 text, AIKit's pinned copy and every AL-1.1 project copy carry the revision;
+  `LICENSE` and `LICENSES/LicenseRef-AL-1.1.txt` stay byte-identical.
+- **Consequences**: No current AL-1.1 copy names the earlier license, and a license re-sync preserves
+  the revision. Section 10.3 continues to preserve earlier grants as a matter of law.
