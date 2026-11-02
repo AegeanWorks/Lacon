@@ -44,6 +44,7 @@ lacon/
 │   ├── guidelines.md         <- project rules: the alphabet is frozen
 │   ├── media.json            <- reviewed brand metadata
 │   ├── project.json
+│   ├── reforge.json           <- reforge audit state, regenerable review ledger
 │   ├── task_ledger.json      <- the task ledger: plan and milestone checkpoints
 │   └── skills/
 │       └── lacon/
