@@ -1,8 +1,10 @@
 """Code understanding tests: Python source becomes meaningful sentences."""
 
+import ast
 import unittest
 
 from lacon.code_understanding import (
+    _func_signature,
     code_to_sentences,
     extract_code_elements,
     is_code_context,
@@ -46,6 +48,16 @@ class ExtractTests(unittest.TestCase):
 
     def test_a_syntax_error_yields_no_elements(self) -> None:
         self.assertEqual(extract_code_elements("def broken("), [])
+
+    def test_signature_keeps_all_parameter_kinds_with_single_space_arrow(self) -> None:
+        node = ast.parse("def f(a, /, b, *args, c=1, **kw): pass").body[0]
+        sig = _func_signature(node)
+        for token in ("a", "b", "*args", "c", "**kw"):
+            self.assertIn(token, sig)
+        annotated = ast.parse("def f(x: int) -> str: pass").body[0]
+        arrow_sig = _func_signature(annotated)
+        self.assertNotIn("  -> ", arrow_sig)
+        self.assertIn(") -> str :", arrow_sig)
 
     def test_code_to_sentences_labels_each_kind(self) -> None:
         rendered = code_to_sentences(SOURCE)

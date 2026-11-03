@@ -114,7 +114,7 @@ def _func_signature(node: ast.FunctionDef, async_: bool = False) -> str:
     parts.append(", ".join(args) + ")")
     
     if node.returns:
-        parts.append(f" -> {ast.unparse(node.returns)}")
+        parts.append(f"-> {ast.unparse(node.returns)}")
     parts.append(":")
     
     return " ".join(parts)

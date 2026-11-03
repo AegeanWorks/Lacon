@@ -9,8 +9,8 @@
 - **Total Python Modules**: `23`
 - **Total Classes**: `38`
 - **Total Top-Level Functions**: `36`
-- **Total Class Methods**: `151`
-- **Total Source Lines**: `2342`
+- **Total Class Methods**: `152`
+- **Total Source Lines**: `2354`
 
 ---
 
@@ -107,7 +107,7 @@
 ### [`lacon/code_understanding.py`](lacon/code_understanding.py)
 > *Code understanding: extract meaningful elements from source code using AST.*
 
-**Size**: `161` lines (`5492` bytes)
+**Size**: `161` lines (`5491` bytes)
 
 **Classes:**
 - `class CodeElement` - *A meaningful element extracted from code.*
@@ -290,13 +290,14 @@
 ### [`tests/test_code_understanding.py`](tests/test_code_understanding.py)
 > *Code understanding tests: Python source becomes meaningful sentences.*
 
-**Size**: `71` lines (`2486` bytes)
+**Size**: `83` lines (`3018` bytes)
 
 **Classes:**
 - `class ExtractTests` - *The AST reader finds the elements a question can ask about.*
   - Method `.test_functions_classes_and_imports_are_found()`
   - Method `.test_a_function_carries_its_signature_and_docstring()`
   - Method `.test_a_syntax_error_yields_no_elements()`
+  - Method `.test_signature_keeps_all_parameter_kinds_with_single_space_arrow()`
   - Method `.test_code_to_sentences_labels_each_kind()`
 - `class DetectionTests` - *Code is recognized by strong line-leading markers, not by prose.*
   - Method `.test_python_source_is_code()`
