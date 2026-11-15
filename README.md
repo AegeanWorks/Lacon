@@ -50,6 +50,7 @@ lacon/
 │   └── skills/
 │       └── lacon/
 │           └── SKILL.md      <- AIKit adoption skill
+├── .gitattributes           <- LF line-ending policy (AIKit ADR-436)
 ├── .gitignore
 ├── assets/
 │   ├── logo.jpg              <- reviewed brand logo
