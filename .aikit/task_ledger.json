@@ -1,73 +1,28 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "audit-lacon-waves",
-    "last_phase": "phase 4",
-    "active_phase": 5,
-    "status": "completed",
-    "updated_at": 1794747753.783903,
+    "task_id": "readme-ledger-archive",
+    "last_phase": "phase 2",
+    "active_phase": 2,
+    "status": "in_progress",
+    "updated_at": 1794747891.1182477,
     "owner": "vibe:1",
-    "started_by": "kilo:audit",
-    "continuations": [
-      {
-        "agent": "vibe:1",
-        "from": "kilo:audit",
-        "at": 1794747629.387959
-      }
-    ],
+    "started_by": "vibe:1",
+    "continuations": [],
     "workspaces": [
       {
         "name": "lacon",
         "path": "projects/lacon"
       }
     ],
-    "completed_at": 1794747755.6394522,
-    "completed_head": "3f4792924ce761959e60b1457f47cdbb3e3ecb41"
+    "impact_assessment": {
+      "why": "The strict gate refuses completion while kit-mandated .gitattributes and regenerated bookkeeping state sit uncommitted; every tracked file must also appear in the README tree.",
+      "benefits": "Delivery-ready tree; CRLF churn on checkouts ends; the fix's regenerable state is recorded.",
+      "risks": "contract: .gitattributes applies eol=lf to all text at next normalization; dependency: none; concurrency: none; state: bookkeeping commits may follow the completed audit task - covered by this active task.",
+      "mitigation": "Sibling projects track identical .gitattributes; README lists the archive file; gates re-run with --strict before completion."
+    }
   },
   "checkpoints": [
-    {
-      "task_id": "reforge:run-1",
-      "phase": "reforge stage 2",
-      "phase_num": 3,
-      "description": "Reforge stage 2: window 6, 3 commit(s), 2 file(s) reviewed (unreviewed), 0 finding(s), 0 repaired, 1 binary not analysed",
-      "files_affected": [
-        "assets/social-preview.png"
-      ],
-      "status": "in_progress",
-      "timestamp": 1793291278.6143694,
-      "timestamp_str": "2026-10-29 19:27:58",
-      "agent": "opencode"
-    },
-    {
-      "task_id": "reforge:run-1",
-      "phase": "reforge stage 3",
-      "phase_num": 3,
-      "description": "Reforge stage 3: window 9, 3 commit(s), 2 file(s) reviewed (unreviewed), 0 finding(s), 0 repaired, 5 binary not analysed",
-      "files_affected": [
-        "assets/artwork.jpg",
-        "assets/logo.jpg",
-        "assets/logo.png",
-        "assets/social-preview.jpg",
-        "assets/social-preview.png"
-      ],
-      "status": "in_progress",
-      "timestamp": 1793291310.2307253,
-      "timestamp_str": "2026-10-29 19:28:30",
-      "agent": "opencode"
-    },
-    {
-      "task_id": "reforge:run-1",
-      "phase": "reforge stage 4",
-      "phase_num": 3,
-      "description": "Reforge stage 4: window 12, 3 commit(s), 3 file(s) reviewed (unreviewed), 0 finding(s), 0 repaired, 1 binary not analysed",
-      "files_affected": [
-        "assets/social-preview.png"
-      ],
-      "status": "in_progress",
-      "timestamp": 1793291342.5186586,
-      "timestamp_str": "2026-10-29 19:29:02",
-      "agent": "opencode"
-    },
     {
       "task_id": "reforge:run-1",
       "phase": "reforge stage 5",
@@ -298,6 +253,72 @@
         ],
         "forced": false
       }
+    },
+    {
+      "task_id": "readme-ledger-archive",
+      "phase": "phase 2",
+      "phase_num": 2,
+      "description": "[1/1] Land the README tree line for the newly tracked .aikit/task_ledger_archive.jsonl (commit 697dff0, made during the audit close-out before its gate result was known).",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794747842.7553036,
+      "timestamp_str": "2026-11-15 16:04:02",
+      "agent": "vibe:1",
+      "impact_assessment": {
+        "why": "PRINCIPLE-005 R5 requires every tracked file to appear in the README tree once committed; the archive sidecar was created by the ledger rotation during task completion.",
+        "benefits": "Guidelines gate passes again; cold-starting agents see the archive file exists.",
+        "risks": "contract: none (docs only); dependency: none; concurrency: none; state: the commit predates this ledger entry, so completion must be recorded after all gates pass.",
+        "mitigation": "Gate the task with a fresh strict check after completion of the audit task; read-only docs edit, no code."
+      },
+      "plan_digest": "4039ca577e7c193610b055b76d004ea49c72da6775caf664e3d3c29d7b3fe91b",
+      "workspaces": [
+        {
+          "name": "lacon",
+          "path": "projects/lacon"
+        }
+      ]
+    },
+    {
+      "task_id": "readme-ledger-archive",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "description": "[1/1] Commit 697dff0 verified by strict check after the audit task's completion marker: test/hygiene/secrets pass, README tree now names the archive. Checklists: passed.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794747847.6837664,
+      "timestamp_str": "2026-11-15 16:04:07",
+      "agent": "vibe:1",
+      "checklists": "passed",
+      "workspaces": [
+        {
+          "name": "lacon",
+          "path": "projects/lacon"
+        }
+      ]
+    },
+    {
+      "task_id": "readme-ledger-archive",
+      "phase": "phase 2",
+      "phase_num": 2,
+      "description": "[1/1] Re-plan: also track .gitattributes (the kit's ADR-436/454 LF policy, installed by aikit fix) and commit the bookkeeping files regenerated by the same fix, alongside the already-landed README tree line (697dff0).",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794747891.1182477,
+      "timestamp_str": "2026-11-15 16:04:51",
+      "agent": "vibe:1",
+      "impact_assessment": {
+        "why": "The strict gate refuses completion while kit-mandated .gitattributes and regenerated bookkeeping state sit uncommitted; every tracked file must also appear in the README tree.",
+        "benefits": "Delivery-ready tree; CRLF churn on checkouts ends; the fix's regenerable state is recorded.",
+        "risks": "contract: .gitattributes applies eol=lf to all text at next normalization; dependency: none; concurrency: none; state: bookkeeping commits may follow the completed audit task - covered by this active task.",
+        "mitigation": "Sibling projects track identical .gitattributes; README lists the archive file; gates re-run with --strict before completion."
+      },
+      "plan_digest": "c4e818e4f5ff9fb7082bdb755b5329fad37198f28fae1bfdbc3f269167f855ab",
+      "workspaces": [
+        {
+          "name": "lacon",
+          "path": "projects/lacon"
+        }
+      ]
     }
   ]
 }
