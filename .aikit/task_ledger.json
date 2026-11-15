@@ -1,11 +1,11 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "readme-ledger-archive",
-    "last_phase": "phase 2",
-    "active_phase": 2,
-    "status": "in_progress",
-    "updated_at": 1794747891.1182477,
+    "task_id": "readme-gitattributes-tree",
+    "last_phase": "phase 4",
+    "active_phase": 5,
+    "status": "completed",
+    "updated_at": 1794747958.9357312,
     "owner": "vibe:1",
     "started_by": "vibe:1",
     "continuations": [],
@@ -15,60 +15,10 @@
         "path": "projects/lacon"
       }
     ],
-    "impact_assessment": {
-      "why": "The strict gate refuses completion while kit-mandated .gitattributes and regenerated bookkeeping state sit uncommitted; every tracked file must also appear in the README tree.",
-      "benefits": "Delivery-ready tree; CRLF churn on checkouts ends; the fix's regenerable state is recorded.",
-      "risks": "contract: .gitattributes applies eol=lf to all text at next normalization; dependency: none; concurrency: none; state: bookkeeping commits may follow the completed audit task - covered by this active task.",
-      "mitigation": "Sibling projects track identical .gitattributes; README lists the archive file; gates re-run with --strict before completion."
-    }
+    "completed_at": 1794747959.1869843,
+    "completed_head": "1343899ca70620fdf0143c9e97140bc29fd8187f"
   },
   "checkpoints": [
-    {
-      "task_id": "reforge:run-1",
-      "phase": "reforge stage 5",
-      "phase_num": 3,
-      "description": "Reforge stage 5: window 15, 3 commit(s), 12 file(s) reviewed (unreviewed), 0 finding(s), 0 repaired, 1 binary not analysed",
-      "files_affected": [
-        "assets/social-preview.png"
-      ],
-      "status": "in_progress",
-      "timestamp": 1793291373.9593437,
-      "timestamp_str": "2026-10-29 19:29:33",
-      "agent": "opencode"
-    },
-    {
-      "task_id": "reforge:run-1",
-      "phase": "reforge stage 6",
-      "phase_num": 3,
-      "description": "Reforge stage 6: window 18, 3 commit(s), 4 file(s) reviewed (unreviewed), 0 finding(s), 0 repaired",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1793291593.2738369,
-      "timestamp_str": "2026-10-29 19:33:13",
-      "agent": "opencode"
-    },
-    {
-      "task_id": "reforge:run-1",
-      "phase": "reforge stage 7",
-      "phase_num": 3,
-      "description": "Reforge stage 7: window 21, 3 commit(s), 13 file(s) reviewed (unreviewed), 0 finding(s), 0 repaired",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1793291623.8442645,
-      "timestamp_str": "2026-10-29 19:33:43",
-      "agent": "opencode"
-    },
-    {
-      "task_id": "reforge:run-1",
-      "phase": "reforge stage 8",
-      "phase_num": 3,
-      "description": "Reforge stage 8: window 24, 3 commit(s), 4 file(s) reviewed (unreviewed), 0 finding(s), 0 repaired",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1793291768.0617156,
-      "timestamp_str": "2026-10-29 19:36:08",
-      "agent": "opencode"
-    },
     {
       "task_id": "reforge:run-1",
       "phase": "reforge stage 9",
@@ -319,6 +269,80 @@
           "path": "projects/lacon"
         }
       ]
+    },
+    {
+      "task_id": "readme-ledger-archive",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'readme-ledger-archive' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794747900.941394,
+      "timestamp_str": "2026-11-15 16:05:00",
+      "agent": "vibe:1",
+      "delivery": {
+        "roots": [
+          "."
+        ],
+        "forced": false
+      }
+    },
+    {
+      "task_id": "readme-gitattributes-tree",
+      "phase": "phase 2",
+      "phase_num": 2,
+      "description": "[1/1] Add the tracked .gitattributes to the README project tree, the one PRINCIPLE-005 R5 finding left when the line-ending policy file landed after the prior task completed.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794747944.4548037,
+      "timestamp_str": "2026-11-15 16:05:44",
+      "agent": "vibe:1",
+      "impact_assessment": {
+        "why": "The guidelines gate lists README.md tree omitting tracked '.gitattributes' as its only remaining drift finding.",
+        "benefits": "Guidelines gate returns to pass; the tree reflects every tracked file.",
+        "risks": "contract: none (one README tree line); dependency: none; concurrency: none; state: this plan is opened before the commit so the completion marker postdates all non-bookkeeping work (ADR-419 ordering).",
+        "mitigation": "Single-line tree edit; strict check run and green before the Phase 4 checkpoint; no other files touched."
+      },
+      "plan_digest": "9df2cd1a7fb375cb4f04779a27ce09ba7904720438962cbc66acd7137a3e2c31",
+      "workspaces": [
+        {
+          "name": "lacon",
+          "path": "projects/lacon"
+        }
+      ]
+    },
+    {
+      "task_id": "readme-gitattributes-tree",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "description": "[1/1] Tree line landed (1343899); strict check 4/4 gates, exit 0, clean tree. Checklists: passed.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794747958.9357312,
+      "timestamp_str": "2026-11-15 16:05:58",
+      "agent": "vibe:1",
+      "checklists": "passed",
+      "workspaces": [
+        {
+          "name": "lacon",
+          "path": "projects/lacon"
+        }
+      ]
+    },
+    {
+      "task_id": "readme-gitattributes-tree",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'readme-gitattributes-tree' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794747959.20679,
+      "timestamp_str": "2026-11-15 16:05:59",
+      "agent": "vibe:1",
+      "delivery": {
+        "roots": [
+          "."
+        ],
+        "forced": false
+      }
     }
   ]
 }
