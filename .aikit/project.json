@@ -57,5 +57,11 @@
     "source-available",
     "aegean-license",
     "commercial-license"
-  ]
+  ],
+  "archived": true,
+  "archived_at": "2026-11-15",
+  "archive_reason": "40-wave audit delivered and published; development retired",
+  "archive_repo": "AegeanWorks/Lacon",
+  "archive_description": "[ARCHIVED] An AI that thinks in as few letters as possible, recursively over a long context. Everything is in this project: the alphabet, the budget, the thinker and the recursive engine. No network, no API key, no model weights. The core is standard library only; an optional adapter reads Pebble source when the sibling Pebble project is...",
+  "archive_origin": "projects/lacon"
 }

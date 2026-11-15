@@ -11,6 +11,8 @@ this project: the alphabet, the budget, the thinker and the recursive engine. No
 key, no model weights. The core is standard library only; an optional adapter reads Pebble source
 when the sibling Pebble project is available (ADR-003).
 
+> **Archived**: 40-wave audit delivered and published; development retired (archived 2026-11-15). This project is read-only; its GitHub repository is archived.
+
 ## ⚡ 30-Second Cold-Start Quick Reference
 
 - **Runtime Prerequisites**: Python 3.10 or newer (developed and tested on Python 3.14); nothing
