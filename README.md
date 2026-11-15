@@ -46,6 +46,7 @@ lacon/
 │   ├── project.json
 │   ├── reforge.json           <- reforge audit state, regenerable review ledger
 │   ├── task_ledger.json      <- the task ledger: plan and milestone checkpoints
+│   ├── task_ledger_archive.jsonl <- archived checkpoints rotated out of the ledger
 │   └── skills/
 │       └── lacon/
 │           └── SKILL.md      <- AIKit adoption skill
